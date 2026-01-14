@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Python Web</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; justify-content: center; padding-top: 50px; background-color: #f4f4f9; }
+        .container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); width: 300px; }
+        input, select, button { width: 100%; padding: 10px; margin: 5px 0; box-sizing: border-box; }
+        button { background-color: #28a745; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #218838; }
+        .resultado { margin-top: 15px; padding: 10px; background-color: #e2e6ea; border-radius: 4px; text-align: center; font-weight: bold; color: #333; }
+        .error { color: red; text-align: center; margin-top: 10px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 style="text-align: center;">Calculadora</h2>
+        <form method="POST">
+            <!-- step="any" permite decimales -->
+            <input type="number" name="num1" step="any" placeholder="Primer número" required value="{{ request.form.num1 }}">
+            <input type="number" name="num2" step="any" placeholder="Segundo número" required value="{{ request.form.num2 }}">
+            <select name="operacion">
+                <option value="sumar" {% if request.form.operacion == 'sumar' %}selected{% endif %}>Sumar (+)</option>
+                <option value="restar" {% if request.form.operacion == 'restar' %}selected{% endif %}>Restar (-)</option>
+                <option value="multiplicar" {% if request.form.operacion == 'multiplicar' %}selected{% endif %}>Multiplicar (*)</option>
+                <option value="dividir" {% if request.form.operacion == 'dividir' %}selected{% endif %}>Dividir (/)</option>
+            </select>
+            <button type="submit">Calcular</button>
+        </form>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        {% if resultado is not none %}
+            <div class="resultado">Resultado: {{ resultado }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>
