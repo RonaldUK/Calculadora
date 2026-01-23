@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro de Personas</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <h2>Registro de Personas</h2>
+
+  <form id="formPersonas">
+    <input type="text" id="nombre" placeholder="Nombre" required><br><br>
+    <input type="text" id="apellido" placeholder="Apellido" required><br><br>
+    <input type="text" id="dni" placeholder="DNI"><br><br>
+    <input type="email" id="email" placeholder="Email"><br><br>
+    <input type="text" id="telefono" placeholder="Teléfono"><br><br>
+    <button type="submit">Guardar</button>
+  </form>
+
+  <p id="mensaje"></p>
+
+  <script>
+    const supabaseUrl = "TU_PROJECT_URL"
+    const supabaseKey = "TU_ANON_KEY"
+
+    const supabase = supabase.createClient(supabaseUrl, supabaseKey)
+
+    const form = document.getElementById("formPersonas")
+    const mensaje = document.getElementById("mensaje")
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault()
+
+      const data = {
+        nombre: document.getElementById("nombre").value,
+        apellido: document.getElementById("apellido").value,
+        dni: document.getElementById("dni").value,
+        email: document.getElementById("email").value,
+        telefono: document.getElementById("telefono").value
+      }
+
+      const { error } = await supabase
+        .from("personas")
+        .insert([data])
+
+      if (error) {
+        mensaje.innerText = "Error: " + error.message
+        mensaje.style.color = "red"
+      } else {
+        mensaje.innerText = "Persona registrada correctamente"
+        mensaje.style.color = "green"
+        form.reset()
+      }
+    })
+  </script>
+
+</body>
+</html>
